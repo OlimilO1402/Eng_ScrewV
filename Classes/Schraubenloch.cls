@@ -194,7 +194,7 @@ Friend Function ToStr() As String
     If m_s.IsGleitfest Then
         'IIf(isEC, "F_s,Rd", "V_g,Rd")
         s = s & "  Grenzgleitkraft " & _
-            m_s.Norm.AbkNameGrenzgleitkraft & " = " & Round(Grenzgleitkraft, 1) & "[kN]" & vbCrLf
+            m_s.Norm.AbkNameGrenzgleitkraft & " = " & MMath.RRound(Grenzgleitkraft, 1) & "[kN]" & vbCrLf
         s = s & "  Gleitflächenklasse GFK: " & Gleitflächenklasse & " mue=" & m_mue & vbCrLf
     End If
     ToStr = s

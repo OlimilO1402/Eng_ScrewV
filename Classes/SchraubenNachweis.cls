@@ -101,23 +101,23 @@ Friend Function ToStr() As String
     'der SL-Nachweis der Verbindung
     'Abscheren
     Dim s As String
-    Dim sF As String
+    Dim sf As String
     If m_sg Is Nothing Then Exit Function
     'If Not m_sg Is Nothing Then
     If m_sg.Rmax = 0 Then Exit Function
     'If m_sg.Rmax <> 0 Then
     If EtaAbscheren <> 0 Then
-        sF = m_N.AbkNameGrenzabscherkraft
+        sf = m_N.AbkNameGrenzabscherkraft
         s = s & "Nachweis auf Abscheren" & vbCrLf
-        s = s & "  eta_A = max_R_i / " & sF & " = " & Round(EtaAbscheren, 4) & vbCrLf
+        s = s & "  eta_A = max_R_i / " & sf & " = " & MMath.RRound(EtaAbscheren, 4) & vbCrLf
     End If
     If EtaLochleibung <> 0 Then
-        sF = m_N.AbkNameGrenzlochleibungskraft
+        sf = m_N.AbkNameGrenzlochleibungskraft
         s = s & "Nachweis auf Lochleibung" & vbCrLf
-        s = s & "  eta_L = max_R_i / " & sF & " = " & Round(EtaLochleibung, 4) & vbCrLf
+        s = s & "  eta_L = max_R_i / " & sf & " = " & MMath.RRound(EtaLochleibung, 4) & vbCrLf
         'hier soll auch der alpha_b-Wert und k_1 ausgegeben werden.
         If m_N.ENorm = Norm_EuroCode3 Then
-            s = s & "  mit alp = " & Round(m_sg.Alpha, 4) & " und k1 = " & Round(m_sg.k1, 4) & vbCrLf
+            s = s & "  mit alp = " & MMath.RRound(m_sg.Alpha, 4) & " und k1 = " & MMath.RRound(m_sg.k1, 4) & vbCrLf
         End If
     End If
     'End If

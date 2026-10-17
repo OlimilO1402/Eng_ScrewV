@@ -847,22 +847,22 @@ Private Sub Form_Initialize()
     Call UpdateView
 End Sub
 Private Sub Form_Resize()
-    Dim L, t, W, H, brdr
+    Dim l, t, W, H, brdr
     brdr = 8 * Screen.TwipsPerPixelX
-    L = TBSchraube.Left
+    l = TBSchraube.Left
     t = TBSchraube.Top
     If OpErgGra.Value Then
         W = 4695 'Me.ScaleWidth - l - brdr
         H = Me.ScaleHeight - t - brdr
-        If W > 0 And H > 0 Then TBSchraube.Move L, t, W, H
-        L = L + W
-        W = Me.ScaleWidth - L - brdr
-        If W > 0 And H > 0 Then PbSchraube.Move L, t, W, H
+        If W > 0 And H > 0 Then TBSchraube.Move l, t, W, H
+        l = l + W
+        W = Me.ScaleWidth - l - brdr
+        If W > 0 And H > 0 Then PbSchraube.Move l, t, W, H
     Else
-        W = Me.ScaleWidth - L - brdr
+        W = Me.ScaleWidth - l - brdr
         H = Me.ScaleHeight - t - brdr
-        If W > 0 And H > 0 Then TBSchraube.Move L, t, W, H
-        If W > 0 And H > 0 Then PbSchraube.Move L, t, W, H
+        If W > 0 And H > 0 Then TBSchraube.Move l, t, W, H
+        If W > 0 And H > 0 Then PbSchraube.Move l, t, W, H
     End If
     PbSchraube.Refresh
 End Sub
@@ -889,7 +889,7 @@ Private Sub BtnExportGrafik_Click()
 End Sub
 Private Sub CbZoom_Click()
     If isUpdating Then Exit Sub
-    Dim s As String: s = CbZoom.Text
+    Dim s As String: s = CbZoom.text
     Dim d As Double
     If Double_TryParse(s, d) Then 'MCDraw.ZoomFact = 1 / d
         PbCanvas.ZoomFactor = 1 / d
@@ -1090,8 +1090,8 @@ Private Sub PbSchraube_Paint()
     PbCanvas.DrawAll
 End Sub
 
-Private Sub ComboFillArr(aCB As ComboBox, arr)
-    Dim v: For Each v In arr: aCB.AddItem Str(v): Next
+Private Sub ComboFillArr(aCB As ComboBox, Arr)
+    Dim v: For Each v In Arr: aCB.AddItem str(v): Next
 End Sub
 Private Sub UpdateView()
     'CkBScrwHole.Value = Abs(Not CkBPass.Value)
@@ -1106,7 +1106,7 @@ Private Sub UpdateView()
     If Not n Is Nothing Then
         With n
             'erst den linken View aktualisieren
-            CbNorm.Text = ENorm_ToStr(.ENorm)
+            CbNorm.text = ENorm_ToStr(.ENorm)
             'dann die ListBox aktualisieren
             sb.AppendNL .ToStr 'ListBox LBSchraube
         End With
@@ -1120,36 +1120,36 @@ Private Sub UpdateView()
             CbGFKmue.Enabled = .IsGleitfest ' CkGleitf.Value = vbChecked
             CkZug.Enabled = Not .IsGleitfest  ' Not (CkGleitf.Value = vbChecked)
             
-            CBDurchmesser.Text = .Durchmesser
-            CBGüte.Text = Trim$(Str$(.Schraubengüte))
+            CBDurchmesser.text = .Durchmesser
+            CBGüte.text = Trim$(str$(.Schraubengüte))
             CkBPass.Value = Abs(.IsPassschraube)
             CkSenk.Value = Abs(.IsSenkschraube)
             CkSFSchaft.Value = Abs(.IsScherfugeSchaft)
             CkGleitf.Value = Abs(.IsGleitfest)
-            CbGleitGZ.Text = IIf(.IsGleitfestImGZT, "GZ-T", "GZ-G")
+            CbGleitGZ.text = IIf(.IsGleitfestImGZT, "GZ-T", "GZ-G")
             CkZug.Value = Abs(.IsZugverbindung)
             CkVorgesp.Value = Abs(.IsVorgespannt)
             sb.AppendNL .ToStr
         End With
-        Dim L As Schraubenloch: Set L = m_SVFL.Schraubenloch
-        If Not L Is Nothing Then
-            With L
+        Dim l As Schraubenloch: Set l = m_SVFL.Schraubenloch
+        If Not l Is Nothing Then
+            With l
                 'Nur dann Vertikal einblenden wenn Langloch
                 CkBIsVert.Enabled = (.Lochart = LanglochKurz) Or (.Lochart = LanglochLang)
                 CkBIsVert.Value = Abs(.IsVertikal)
-                CBLochart.Text = ELochart_ToStr(.Lochart)
-                CbGFKmue.Text = "u=" & CStr(.Reibzahl_mue)
+                CBLochart.text = ELochart_ToStr(.Lochart)
+                CbGFKmue.text = "u=" & CStr(.Reibzahl_mue)
                 sb.AppendNL .ToStr '.ToListBox LBSchraube
             End With
         End If
         Dim ewkd As EinwirkungsKombi: Set ewkd = m_SVFL.EinwirkungsKombi
         If Not ewkd Is Nothing Then
             With ewkd
-                TxMomentEd.Text = .MomentEd
-                TxQuerkraftEd.Text = .QuerkraftEd
-                TxNormalkraftEd.Text = .NormalkraftEd
-                TxOffX.Text = .OffX
-                TxOffZ.Text = .OffZ
+                TxMomentEd.text = .MomentEd
+                TxQuerkraftEd.text = .QuerkraftEd
+                TxNormalkraftEd.text = .NormalkraftEd
+                TxOffX.text = .OffX
+                TxOffZ.text = .OffZ
                 sb.AppendNL .ToStr '.ToListBox LBSchraube
             End With
         End If
@@ -1160,12 +1160,12 @@ Private Sub UpdateView()
             With g
                 CmBAbstLoch.ListIndex = .EAbstLoch ' 0
                 CmBAbstRand.ListIndex = .EAbstRand ' 0
-                TxNX.Text = .Schraubenliste.N1
-                TxNZ.Text = .Schraubenliste.N2
-                TxRX.Text = .AbstandSel.Rand.X
-                TxRZ.Text = .AbstandSel.Rand.Z
-                TxLX.Text = .AbstandSel.Loch.X
-                TxLZ.Text = .AbstandSel.Loch.Z
+                TxNX.text = .Schraubenliste.N1
+                TxNZ.text = .Schraubenliste.N2
+                TxRX.text = .AbstandSel.Rand.x
+                TxRZ.text = .AbstandSel.Rand.z
+                TxLX.text = .AbstandSel.Loch.x
+                TxLZ.text = .AbstandSel.Loch.z
                 sb.AppendNL .ToStr '.ToListBox LBSchraube
                 TxLX.Enabled = Not (.Schraubenliste.N1 = 1#)
                 TxLZ.Enabled = Not (.Schraubenliste.N2 = 1#)
@@ -1173,9 +1173,9 @@ Private Sub UpdateView()
             Dim bl As Blech: Set bl = m_SVFL.BlechLinks
             If Not bl Is Nothing Then
                 With bl
-                    TxBLt.Text = .Blechdicke
-                    TxBLh.Text = .Höhe
-                    CBBLStahl.Text = EStahlsorte_ToStr(.Stahlsorte, n.ENorm)
+                    TxBLt.text = .Blechdicke
+                    TxBLh.text = .Höhe
+                    CBBLStahl.text = EStahlsorte_ToStr(.Stahlsorte, n.ENorm)
                     CkZange.Value = IIf(.IsZange, vbChecked, vbUnchecked)
                     sb.AppendNL .ToStr '.ToListBox LBSchraube
                 End With
@@ -1183,9 +1183,9 @@ Private Sub UpdateView()
             Dim br As Blech: Set br = m_SVFL.BlechRechts
             If Not br Is Nothing Then
                 With br
-                    TxBRt.Text = .Blechdicke
-                    TxBRh.Text = .Höhe
-                    CBBRStahl.Text = EStahlsorte_ToStr(.Stahlsorte, n.ENorm)
+                    TxBRt.text = .Blechdicke
+                    TxBRh.text = .Höhe
+                    CBBRStahl.text = EStahlsorte_ToStr(.Stahlsorte, n.ENorm)
                     sb.AppendNL .ToStr '.ToListBox LBSchraube
                 End With
             End If
@@ -1199,7 +1199,7 @@ Private Sub UpdateView()
             sb.AppendNL .ToStr '.ToListBox LBSchraube
         End With
     End If
-    TBSchraube.Text = sb.ToString
+    TBSchraube.text = sb.ToString
     PbSchraube.Refresh
     
     isUpdating = False
@@ -1284,7 +1284,7 @@ Sub CreateNw()
 End Sub
 
 Private Sub Command1_Click()
-    Dim t As String: t = Text1.Text
+    Dim t As String: t = Text1.text
     If Len(t) = 0 Then t = Clipboard.GetText
     Dim ta() As String: ta = Split(t, vbCrLf)
     Dim i As Long
@@ -1297,8 +1297,8 @@ Private Sub Command1_Click()
         End If
     Next
     ReDim Preserve ta(UBound(ta) / 2)
-    Text1.Text = Join(ta(), vbCrLf)
-    Clipboard.SetText Text1.Text
+    Text1.text = Join(ta(), vbCrLf)
+    Clipboard.SetText Text1.text
 End Sub
 
 Private Sub CbNorm_Click()
@@ -1317,7 +1317,7 @@ Private Sub CBDurchmesser_Change()
     With m_SVFL
         If .Schraube Is Nothing Or isUpdating Then Exit Sub
         Dim d As Double
-        If Double_TryParse(CBDurchmesser.Text, d) Then .Schraube.Durchmesser = d
+        If Double_TryParse(CBDurchmesser.text, d) Then .Schraube.Durchmesser = d
         If CkUpdateAbstand.Value = vbChecked Then
             CmBAbstLoch_Click
             CmBAbstRand_Click
@@ -1329,7 +1329,7 @@ Private Sub CBDurchmesser_Click()
     With m_SVFL
         If .Schraube Is Nothing Or isUpdating Then Exit Sub
         Dim d As Double
-        If Double_TryParse(CBDurchmesser.Text, d) Then .Schraube.Durchmesser = d
+        If Double_TryParse(CBDurchmesser.text, d) Then .Schraube.Durchmesser = d
         If CkUpdateAbstand.Value = vbChecked Then
             CmBAbstLoch_Click
             CmBAbstRand_Click
@@ -1342,7 +1342,7 @@ Private Sub CBGüte_Click()
     With m_SVFL
         If .Schraube Is Nothing Or isUpdating Then Exit Sub
         Dim d As Double
-        If Double_TryParse(CBGüte.Text, d) Then .Schraube.Schraubengüte = d
+        If Double_TryParse(CBGüte.text, d) Then .Schraube.Schraubengüte = d
     End With
     Call UpdateView
 End Sub
@@ -1401,10 +1401,10 @@ Private Sub CbGFKmue_Click()
     With m_SVFL
         If .Schraubenloch Is Nothing Or isUpdating Then Exit Sub
     'hier den Text parsen
-        Dim s As String: s = CbGFKmue.Text
-        Dim Pos As Long: Pos = InStr(1, s, "=")
+        Dim s As String: s = CbGFKmue.text
+        Dim pos As Long: pos = InStr(1, s, "=")
         Dim mue As Double
-        If Double_TryParse(Mid(s, Pos + 1, Len(s) - Pos), mue) Then .Schraubenloch.Reibzahl_mue = mue
+        If Double_TryParse(Mid(s, pos + 1, Len(s) - pos), mue) Then .Schraubenloch.Reibzahl_mue = mue
     End With
     UpdateView
 End Sub
@@ -1430,7 +1430,7 @@ Private Sub CheckSchrGüte(ByVal vorgesp As Boolean)
         If isUpdating Then Exit Sub
         If vorgesp And (m_SVFL.Schraube.Schraubengüte < 8.8) Then
             .Schraube.Schraubengüte = 8.8
-            MsgBox "Die Schraubengüte wurde geändert auf: " & Str(.Schraube.Schraubengüte)
+            MsgBox "Die Schraubengüte wurde geändert auf: " & str(.Schraube.Schraubengüte)
         End If
     End With
 End Sub
@@ -1695,11 +1695,11 @@ End Sub
 
 Private Sub UpdateDataNumeric(tb As TextBox, KeyCode As Integer, Obj As Object, Prop As String, Optional ByVal isInt As Boolean = False)
     If Not ((KeyCode = vbKeyReturn) Or (KeyCode = vbKeyTab)) Then Exit Sub
-    Dim s As String: s = tb.Text
+    Dim s As String: s = tb.text
     If Obj Is Nothing Or Not IsNumeric(s) Or isUpdating Then Exit Sub
     Dim d As Double
     If Double_TryParse(tb, d) Then
-        If isInt Then d = Round(d)
+        If isInt Then d = MMath.RRound(d)
         CallByName Obj, Prop, VbLet, d
     End If
     UpdateView

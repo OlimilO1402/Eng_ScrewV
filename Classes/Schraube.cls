@@ -171,12 +171,12 @@ End Property
 ' ######################################## ' ^   ISerializable   ^ ' ######################################## '
 
 Public Property Get Länge() As Double
-    Länge = RoundUp5(m_l + Me.Mutterhöhe + 2 * Me.Scheibendicke, 0)
+    Länge = MMath.RoundUp5(m_l + Me.Mutterhöhe + 2 * Me.Scheibendicke, 0)
 End Property
 
 Public Property Get fybk() As Double
     'fyb = fub / 10 * (m_g - fub / 100) * 10
-    fybk = Round(Int(m_g) * 100# * (m_g - Int(m_g)))
+    fybk = MMath.RRound(Int(m_g) * 100# * (m_g - Int(m_g)))
 End Property
 Public Property Get fubk() As Double
     fubk = Int(m_g) * 100
@@ -317,7 +317,7 @@ Public Property Get Kopfdurchmesser() As Double 'hauptsächlich bei Senkkopf rele
         Case 27: k = 42 'extrapoliert/geschätzt noch nicht verifiziert: om 10.07.2015
         Case 30: k = 46 'extrapoliert/geschätzt noch nicht verifiziert: om 10.07.2015
         Case 36: k = 52 'extrapoliert/geschätzt noch nicht verifiziert: om 10.07.2015
-        Case Else: k = RoundDown(m_d / 3) * 2
+        Case Else: k = MMath.RoundDown(m_d / 3) * 2
         End Select
     Else
         'wird hier zweckentfremdet, wird gebraucht bei -> siehe Blech Grenzdurchstanzkraft
@@ -340,7 +340,7 @@ Public Property Get Schlüsselweite() As Double
         Case 27: s = 16 'noch nicht verifiziert: om 10.07.2015
         Case 30: s = 18 'noch nicht verifiziert: om 10.07.2015
         Case 36: s = 22 'noch nicht verifiziert: om 10.07.2015
-        Case Else: s = RoundDown(m_d / 3) * 2
+        Case Else: s = MMath.RoundDown(m_d / 3) * 2
         End Select
     Else
         s = MutterSchlüsselweite
@@ -478,7 +478,7 @@ Public Property Get Scheibendurchmesser() As Double
     Case 27: SchD = 50
     Case 30: SchD = 56
     Case 36: SchD = IIf(IsVorgespannt, 66, 66)
-    Case Else: SchD = RoundUp(1.9 * m_d)
+    Case Else: SchD = MMath.RoundUp(1.9 * m_d)
     End Select
     Scheibendurchmesser = SchD
 End Property
@@ -500,7 +500,7 @@ Public Property Get Scheibendicke() As Double
     Scheibendicke = d
 End Property
 Public Property Get FiktiveBlechstärke() As Double
-    FiktiveBlechstärke = Round((2 * m_d) / 10) * 10 / 2
+    FiktiveBlechstärke = MMath.RRound((2 * m_d) / 10) * 10 / 2
 End Property
  
 Public Function MinSchraubenlänge() As Double
@@ -509,7 +509,7 @@ Public Function MinSchraubenlänge() As Double
     'bei 12 == 20 '= * 2 Abrunden auf 10
     'bei 16 == 30 ' . . .
     'MinSchraubenlänge = (Round(FiktiveBlechstärke + Mutterhöhe / 10) + 0.5) * 10
-    MinSchraubenlänge = Round(((FiktiveBlechstärke + Mutterhöhe) / 10) - 0.5) * 10 + 5
+    MinSchraubenlänge = MMath.RRound(((FiktiveBlechstärke + Mutterhöhe) / 10) - 0.5) * 10 + 5
 End Function
 Public Property Get Schaftquerschnitt() As Double
     'liefert den Schaftquerscnitt A in cm2 in Abhängigkeit ob Passschrauben oder nicht
@@ -531,8 +531,8 @@ Public Property Get Spannungsquerschnitt() As Double
     End Select
     Spannungsquerschnitt = sq
 End Property
-Public Property Get A() As Double
-    A = Schaftquerschnitt
+Public Property Get a() As Double
+    a = Schaftquerschnitt
 End Property
 Public Property Get A_s() As Double
     A_s = Spannungsquerschnitt
@@ -546,7 +546,7 @@ Public Function Grenzabscherkraft() As Double
         'berechnet nach DIN 18800 die Grenzabscherkraft V_aRd
         'für einschnittige gestützte und mehrschnittige Verbindungen
         'getestet und alle Werte OK
-        AA = IIf(IsPassschraube Or IsScherfugeSchaft, A, A_s)
+        AA = IIf(IsPassschraube Or IsScherfugeSchaft, a, A_s)
         Dim gam_M As Double: gam_M = m_N.gamM
         Dim alp_a As Double: alp_a = IIf(m_g = 10.9, IIf(Not IsScherfugeSchaft, 0.44, 0.55), 0.6)
         Dim V_aRd As Double: V_aRd = AA * alp_a * fubk / gam_M / 10
@@ -554,7 +554,7 @@ Public Function Grenzabscherkraft() As Double
     Else
         'berechnet nach Eurocode3 die Grenzabscherkraft F_v_Rd
         'getestet und alle Werte OK
-        AA = IIf(IsPassschraube Or IsScherfugeSchaft, A, A_s)
+        AA = IIf(IsPassschraube Or IsScherfugeSchaft, a, A_s)
         Dim gam_M2 As Double: gam_M2 = m_N.gamM2
         'bei Passschrauben muss i.d.Regel die Scherfuge im Schaft liegen
         Dim alp_v As Double: alp_v = IIf(IsPassschraube Or IsScherfugeSchaft Or Schraubengüte < 10.9, 0.6, 0.5)
@@ -572,7 +572,7 @@ Public Function Grenzzugkraft() As Double
         Dim gam_M As Double: gam_M = 1.1
         Dim sig_1Rd As Double: sig_1Rd = fybk / (1.1 * gam_M) / 10
         Dim sig_2Rd As Double: sig_2Rd = fubk / (1.25 * gam_M) / 10
-        Dim N_Rd As Double: N_Rd = Min(A * sig_1Rd, A_s * sig_2Rd)
+        Dim N_Rd As Double: N_Rd = Min(a * sig_1Rd, A_s * sig_2Rd)
         Grenzzugkraft = N_Rd
     Else
         'berechnet nach Eurocode3 die Grenzzugkraft F_t_Rd
@@ -639,7 +639,7 @@ End Function
 '
 Friend Function ToStr() As String
     Dim s As String
-    s = s & "Schraube            : " & " M" & Me.Durchmesser & IIf(m_l > 0, " x " & Länge, "") & " " & Trim(Str(Me.Schraubengüte)) & vbCrLf
+    s = s & "Schraube            : " & " M" & Me.Durchmesser & IIf(m_l > 0, " x " & Länge, "") & " " & Trim(str(Me.Schraubengüte)) & vbCrLf
     s = s & "  Schraubennorm     : " & Me.SchraubenNorm & vbCrLf
     '.AddItem "Lochdurchmesser     : " & Lochdurchmesser & "[mm]"
     '.AddItem "Schraubengüte       : " & Str(Schraubengüte)
@@ -670,10 +670,10 @@ Friend Function ToStr() As String
     '.AddItem "Min: Schraubenlänge : " & MinSchraubenlänge & "[mm]" 'könnte man auch als Klemmlänge ausgeben
     '.AddItem "Schaftquerschnitt    A  : " & Round(Schaftquerschnitt, 3) & "[cm2]"
     '.AddItem "Spannungsquerschnitt A_s: " & Round(Spannungsquerschnitt, 3) & "[cm2]"
-    s = s & "  Grenzabscherkraft " & m_N.AbkNameGrenzabscherkraft & " = " & Round(Me.Grenzabscherkraft, 1) & "[kN]" & vbCrLf
-    s = s & "  Grenzzugkraft     " & m_N.AbkNameGrenzzugkraft & " = " & Round(Me.Grenzzugkraft, 1) & "[kN]" & vbCrLf
+    s = s & "  Grenzabscherkraft " & m_N.AbkNameGrenzabscherkraft & " = " & MMath.RRound(Me.Grenzabscherkraft, 1) & "[kN]" & vbCrLf
+    s = s & "  Grenzzugkraft     " & m_N.AbkNameGrenzzugkraft & " = " & MMath.RRound(Me.Grenzzugkraft, 1) & "[kN]" & vbCrLf
     If m_isVorgesp Then
-        s = s & "Grenzvorspannkraft " & m_N.AbkNameGrenzvorspannkraft & " = " & Round(Grenzvorspannkraft, 1) & "[kN]" & vbCrLf
+        s = s & "Grenzvorspannkraft " & m_N.AbkNameGrenzvorspannkraft & " = " & MMath.RRound(Grenzvorspannkraft, 1) & "[kN]" & vbCrLf
     End If
     ToStr = s
 End Function

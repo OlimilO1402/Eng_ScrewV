@@ -105,9 +105,9 @@ Function RecalcUnit(ByVal ValueMM As Double, ByVal e As EUnit) As Double
     RecalcUnit = RecalcUnit * 72:   'If e = euPoints Then Exit Function
 End Function
 Private Sub UpdatePageSize()
-    Dim w2 As Single: w2 = Sqr(2)
-    m_pageW = Round((840 / (w2 ^ m_pageF)), 1)
-    m_pageH = Round(m_pageW * w2, 1)
+    Dim W2 As Single: W2 = Sqr(2)
+    m_pageW = MMath.RRound((840 / (W2 ^ m_pageF)), 1)
+    m_pageH = MMath.RRound(m_pageW * W2, 1)
     UpdatePageOrientation
 End Sub
 Private Sub UpdatePageOrientation()

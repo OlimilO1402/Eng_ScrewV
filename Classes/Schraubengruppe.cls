@@ -37,6 +37,7 @@ Attribute mASel.VB_VarHelpID = -1
 Private m_eaL  As EAbstand 'Lochabstand 'Siehe Modul MEAbstand
 Private m_eaR  As EAbstand 'Randabstand 'Siehe Modul MEAbstand
 Private WithEvents mEkd As EinwirkungsKombi
+Attribute mEkd.VB_VarHelpID = -1
 Private WithEvents mBl  As Blech 'Blech von Links
 Attribute mBl.VB_VarHelpID = -1
 Private WithEvents mBr  As Blech 'Blech von Rechts
@@ -229,21 +230,21 @@ Private Sub Resize(ByVal aList2D As List2DOfSGScrew, ByVal sl As Schraubenloch, 
 
     Dim xs  As Double: xs = BRectSelInnW / 2
     Dim zs  As Double: zs = BRectSelInnH / 2
-    Dim ex  As Double: ex = mASel.Loch.X
-    Dim ez  As Double: ez = mASel.Loch.Z
+    Dim ex  As Double: ex = mASel.Loch.x
+    Dim ez  As Double: ez = mASel.Loch.z
     Dim Vx  As Double, Vz As Double
-    Dim X   As Double, Z As Double
+    Dim x   As Double, z As Double
     Dim i_x As Long, j_z As Long
     m_Ip = Calc_Ip(aList2D) 'Me.Ip
     For i_x = 0 To aList2D.N1 - 1
         For j_z = 0 To aList2D.N2 - 1
-            X = i_x * ex - xs
-            Z = j_z * ez - zs
+            x = i_x * ex - xs
+            z = j_z * ez - zs
             Vx = Ns / n
-            If m_Ip <> 0 Then Vx = Vx + Ms / m_Ip * (Z / 1000) 'geht nicht mit IIf, weil m_Ip niemals Null sein darf!
+            If m_Ip <> 0 Then Vx = Vx + Ms / m_Ip * (z / 1000) 'geht nicht mit IIf, weil m_Ip niemals Null sein darf!
             Vz = Vs / n
-            If m_Ip <> 0 Then Vz = Vz - Ms / m_Ip * (X / 1000) 'geht nicht mit IIf, weil m_Ip niemals Null sein darf!
-            Set mList.Item(i_x, j_z) = MNew.SGScrew(MNew.VectorXZ(X, Z), MNew.VectorXZ(Vx, Vz), sl)
+            If m_Ip <> 0 Then Vz = Vz - Ms / m_Ip * (x / 1000) 'geht nicht mit IIf, weil m_Ip niemals Null sein darf!
+            Set mList.Item(i_x, j_z) = MNew.SGScrew(MNew.VectorXZ(x, z), MNew.VectorXZ(Vx, Vz), sl)
 
 '¸bernimmt hier vom alten!!! ist das erforderlich?
 '            Dim sgs As SGScrew: Set sgs = mList.Item(i_x, j_z)
@@ -259,17 +260,17 @@ End Sub
 Private Function Calc_Ip(aList2D As List2DOfSGScrew) As Double
     Dim xs  As Double: xs = BRectSelInnW / 2
     Dim zs  As Double: zs = BRectSelInnH / 2
-    Dim ex  As Double: ex = mASel.Loch.X
-    Dim ez  As Double: ez = mASel.Loch.Z
-    Dim X   As Double, Z As Double
+    Dim ex  As Double: ex = mASel.Loch.x
+    Dim ez  As Double: ez = mASel.Loch.z
+    Dim x   As Double, z As Double
     Dim Ipl As Double
     Dim i_x As Long, j_z As Long
     For i_x = 0 To aList2D.N1 - 1
         For j_z = 0 To aList2D.N2 - 1
-            X = i_x * ex - xs
-            Z = j_z * ez - zs
+            x = i_x * ex - xs
+            z = j_z * ez - zs
             'Ipl = Ipl + Math.Sqr(X * X + Z * Z) 'wie bin ich denn auf den Scheiﬂ gekommen? verflixt
-            Ipl = Ipl + ((X / 1000) ^ 2 + (Z / 1000) ^ 2)
+            Ipl = Ipl + ((x / 1000) ^ 2 + (z / 1000) ^ 2)
         Next
     Next
     Calc_Ip = Ipl
@@ -293,8 +294,8 @@ End Function
 '        Next
 '    Next
 'End Sub
-Public Property Get Pos(ByVal i_x As Long, ByVal j_z As Long) As VectorXZ 'die Position
-    Set Pos = mList.Item(i_x, j_z).Position
+Public Property Get pos(ByVal i_x As Long, ByVal j_z As Long) As VectorXZ 'die Position
+    Set pos = mList.Item(i_x, j_z).Position
 End Property
 Public Property Get v(ByVal i_x As Long, ByVal j_z As Long) As VectorXZ 'die Kraft in x und z-ri
     Set v = mList.Item(i_x, j_z).VForces
@@ -355,7 +356,7 @@ Public Property Get AGes() As Double
     For i_x = 0 To mList.N1 - 1
         For j_z = 0 To mList.N2 - 1
             'With Me.Schraube(i_x, j_z)
-                AGes = AGes + Me.Schraube(i_x, j_z).A
+                AGes = AGes + Me.Schraube(i_x, j_z).a
             'End With
         Next
     Next
@@ -562,10 +563,10 @@ Private Function pGrenzlochleibungskraftRA(b As Blech) As Double 'RA=RandAbstand
     Dim sg As Schraubengruppe: Set sg = Me
     Dim d_S As Double:     d_S = sg.Schraube(0, 0).Durchmesser
     Dim d_L As Double:     d_L = sg.Schraubenloch(0, 0).Durchmesser
-    Dim e_0 As Double:     e_0 = IIf(mList.N1 > 1, sg.AbstandSel.Loch.X, MMath.posINF)
-    Dim e_1 As Double:     e_1 = sg.AbstandSel.Rand.X
-    Dim e_2 As Double:     e_2 = sg.AbstandSel.Rand.Z
-    Dim e_3 As Double:     e_3 = IIf(mList.N2 > 1, sg.AbstandSel.Loch.Z, MMath.posINF)
+    Dim e_0 As Double:     e_0 = IIf(mList.N1 > 1, sg.AbstandSel.Loch.x, MMath.posINF)
+    Dim e_1 As Double:     e_1 = sg.AbstandSel.Rand.x
+    Dim e_2 As Double:     e_2 = sg.AbstandSel.Rand.z
+    Dim e_3 As Double:     e_3 = IIf(mList.N2 > 1, sg.AbstandSel.Loch.z, MMath.posINF)
     Dim p_1 As Double: p_1 = e_0 '= m_SG.AbstandLochX
     Dim p_2 As Double: p_2 = e_3 '= m_SG.AbstandLochZ
     If m_N.ENorm = Norm_DIN18800 Then
@@ -614,10 +615,10 @@ Private Function pGrenzlochleibungskraftLA(b As Blech) As Double 'LA=LochAbstand
     Dim sg As Schraubengruppe: Set sg = Me
     Dim d_S As Double:     d_S = sg.Schraube(0, 0).Durchmesser
     Dim d_L As Double:     d_L = sg.Schraubenloch(0, 0).Durchmesser
-    Dim e_0 As Double:     e_0 = IIf(mList.N1 > 1, sg.AbstandSel.Loch.X, MMath.posINF)
-    Dim e_1 As Double:     e_1 = sg.AbstandSel.Rand.X
-    Dim e_2 As Double:     e_2 = sg.AbstandSel.Rand.Z
-    Dim e_3 As Double:     e_3 = IIf(mList.N2 > 1, sg.AbstandSel.Loch.Z, MMath.posINF)
+    Dim e_0 As Double:     e_0 = IIf(mList.N1 > 1, sg.AbstandSel.Loch.x, MMath.posINF)
+    Dim e_1 As Double:     e_1 = sg.AbstandSel.Rand.x
+    Dim e_2 As Double:     e_2 = sg.AbstandSel.Rand.z
+    Dim e_3 As Double:     e_3 = IIf(mList.N2 > 1, sg.AbstandSel.Loch.z, MMath.posINF)
     Dim p_1 As Double: p_1 = e_0 '= m_SG.AbstandLochX
     Dim p_2 As Double: p_2 = e_3 '= m_SG.AbstandLochZ
     
@@ -719,9 +720,9 @@ Try: On Error GoTo Catch
     Dim sg As Schraubengruppe: Set sg = Me
     Dim nh As Long:               nh = sg.AnzahlZ 'ja horizontal ist hier Z, weil Formeln im Schneider umgedreht
     Dim nv As Long:               nv = sg.AnzahlX 'ja vertikal   ist hier X, weil Formeln im Schneider umgedreht
-    Dim Lh As Double: Lh = IIf(nh > 1, (nh - 1) * sg.AbstandSel.Loch.Z, 0) 'hier so lassen!!! nicht BRectInnW oder BRectInnH verwenden
+    Dim Lh As Double: Lh = IIf(nh > 1, (nh - 1) * sg.AbstandSel.Loch.z, 0) 'hier so lassen!!! nicht BRectInnW oder BRectInnH verwenden
     'If nh > 1 Then Lh = (nh - 1) * m_sg.AbstandLochZ Else Lh = 0
-    Dim Lv As Double: Lv = IIf(nv > 1, (nv - 1) * sg.AbstandSel.Loch.X, 0) 'hier so lassen!!! nicht BRectInnW oder BRectInnH verwenden
+    Dim Lv As Double: Lv = IIf(nv > 1, (nv - 1) * sg.AbstandSel.Loch.x, 0) 'hier so lassen!!! nicht BRectInnW oder BRectInnH verwenden
     'If nv > 1 Then
         
     'Else
@@ -735,7 +736,7 @@ Try: On Error GoTo Catch
     pBlockversagenNzentr = V_eff1Rd / 1000
     Exit Function
 Catch:
-    If Err.Number = 6 Then Resume Next '‹berlauf wg unendlich
+    If Err.number = 6 Then Resume Next '‹berlauf wg unendlich
 End Function
 Public Function BlockversagenVexztr() As Double
     Dim bvvel As Double
@@ -753,10 +754,10 @@ Try: On Error GoTo Catch
     Dim sg As Schraubengruppe: Set sg = Me
     Dim nh As Long:               nh = sg.AnzahlX
     Dim nv As Long:               nv = sg.AnzahlZ
-    Dim a1 As Double:             a1 = sg.AbstandSel.Rand.Z
-    Dim a2 As Double:             a2 = sg.AbstandSel.Rand.X
-    Dim a3 As Double:             a3 = sg.AbstandSel.Rand.Z
-    Dim Lv As Double: Lv = IIf(nv > 1, (nv - 1) * sg.AbstandSel.Loch.Z, 0) 'hier so lassen!!! nicht BRectInnW oder BRectInnH verwenden
+    Dim a1 As Double:             a1 = sg.AbstandSel.Rand.z
+    Dim a2 As Double:             a2 = sg.AbstandSel.Rand.x
+    Dim a3 As Double:             a3 = sg.AbstandSel.Rand.z
+    Dim Lv As Double: Lv = IIf(nv > 1, (nv - 1) * sg.AbstandSel.Loch.z, 0) 'hier so lassen!!! nicht BRectInnW oder BRectInnH verwenden
     Dim d_0 As Double:           d_0 = sg.Schraubenloch(0, 0).Durchmesser
     Dim Ant As Double:           Ant = (a2 - (nh - 0.5) * d_0) * b.GesamtT
     Dim Anv As Double:           Anv = (a1 + Lv - (nv - 0.5) * d_0) * b.GesamtT
@@ -765,7 +766,7 @@ Try: On Error GoTo Catch
     pBlockversagenVexztr = V_eff2Rd / 1000
     Exit Function
 Catch:
-    If Err.Number = 6 Then
+    If Err.number = 6 Then
         'err.
         Err.Clear
         'Resume Next '‹berlauf wg unendlich
@@ -777,50 +778,50 @@ End Function
 'Minimale Abst‰nde red. Tragkraft
 Private Function MinRedE1() As Double 'AbstandRandX
     Dim d_L As Double: d_L = mList.Item(0, 0).Schraubenloch.Durchmesser
-    MinRedE1 = RoundUp(1.2 * d_L)
+    MinRedE1 = MMath.RoundUp(1.2 * d_L)
 End Function
 Private Function MinRedE2() As Double 'AbstandRandZ
     Dim d_L As Double: d_L = mList.Item(0, 0).Schraubenloch.Durchmesser
-    MinRedE2 = RoundUp(1.2 * d_L)
+    MinRedE2 = MMath.RoundUp(1.2 * d_L)
 End Function
 Private Function MinRedP1() As Double 'AbstandLochX aka e_0
     Dim d_L As Double: d_L = mList.Item(0, 0).Schraubenloch.Durchmesser
-    MinRedP1 = RoundUp(2.2 * d_L)
+    MinRedP1 = MMath.RoundUp(2.2 * d_L)
 End Function
 Private Function MinRedP2() As Double 'AbstandLochZ aka e_3
     Dim d_L As Double: d_L = mList.Item(0, 0).Schraubenloch.Durchmesser
-    MinRedP2 = RoundUp(2.4 * d_L)
+    MinRedP2 = MMath.RoundUp(2.4 * d_L)
 End Function
 Private Function MinRedE3() As Double 'AbstandRandX
     Dim d_L As Double: d_L = mList.Item(0, 0).Schraubenloch.Durchmesser
-    MinRedE3 = RoundUp(1.5 * d_L)
+    MinRedE3 = MMath.RoundUp(1.5 * d_L)
 End Function
 Private Function MinRedE4() As Double 'AbstandRandZ
     Dim d_L As Double: d_L = mList.Item(0, 0).Schraubenloch.Durchmesser
-    MinRedE4 = RoundUp(1.5 * d_L)
+    MinRedE4 = MMath.RoundUp(1.5 * d_L)
 End Function
 
 'Minimale Abst‰nde volle Tragkraft
 Private Function MinVolE1() As Double 'AbstandRandX
      Dim d_L As Double: d_L = mList.Item(0, 0).Schraubenloch.Durchmesser
-    MinVolE1 = RoundUp(3# * d_L) 'auf Ganze runden
+    MinVolE1 = MMath.RoundUp(3# * d_L) 'auf Ganze runden
 End Function
 Private Function MinVolE2() As Double 'AbstandRandZ
     Dim d_L As Double: d_L = mList.Item(0, 0).Schraubenloch.Durchmesser
-    MinVolE2 = RoundUp(1.5 * d_L) 'auf Ganze runden
+    MinVolE2 = MMath.RoundUp(1.5 * d_L) 'auf Ganze runden
 End Function
 Private Function MinVolP1() As Double 'AbstandLochX aka e_0
     Dim d_L As Double: d_L = mList.Item(0, 0).Schraubenloch.Durchmesser
-    MinVolP1 = RoundUp(3.75 * d_L) 'auf Ganze runden
+    MinVolP1 = MMath.RoundUp(3.75 * d_L) 'auf Ganze runden
 End Function
 Private Function MinVolP2() As Double 'AbstandLochZ aka e_3
     Dim d_L As Double: d_L = mList.Item(0, 0).Schraubenloch.Durchmesser
-    MinVolP2 = RoundUp(3# * d_L) 'auf Ganze runden
+    MinVolP2 = MMath.RoundUp(3# * d_L) 'auf Ganze runden
 End Function
 
-Public Sub SetAbstandRandOpt(ByVal A As EAbstand, Optional bl As Blech) ', Optional ByVal br5 As Boolean = False)
+Public Sub SetAbstandRandOpt(ByVal a As EAbstand, Optional bl As Blech) ', Optional ByVal br5 As Boolean = False)
     'setzt Schraubenabstand in Abh‰ngigkeit vom Schraubendurchmesser
-    m_eaR = A
+    m_eaR = a
     Select Case m_eaR
     Case AbstandMinRed: Set mAOpt.Rand = MNew.VectorXZ(MinRedE1, MinRedE2)
     Case AbstandMinMit: Set mAOpt.Rand = MNew.VectorXZ((MinRedE1 + MinVolE1) / 2, (MinRedE2 + MinVolE2) / 2)
@@ -829,9 +830,9 @@ Public Sub SetAbstandRandOpt(ByVal A As EAbstand, Optional bl As Blech) ', Optio
         If Not bl Is Nothing Then Set mAOpt.Rand = MNew.VectorXZ(bl.MaxE1, bl.MaxE2)
     End Select
 End Sub
-Public Sub SetAbstandLochOpt(ByVal A As EAbstand, Optional bl As Blech) ', Optional ByVal br5 As Boolean = False)
+Public Sub SetAbstandLochOpt(ByVal a As EAbstand, Optional bl As Blech) ', Optional ByVal br5 As Boolean = False)
     'setzt Schraubenabstand in Abh‰ngigkeit vom Schraubendurchmesser
-    m_eaL = A
+    m_eaL = a
     Select Case m_eaL
     Case AbstandMinRed: Set mAOpt.Loch = MNew.VectorXZ(MinRedP1, MinRedP2)
     Case AbstandMinMit: Set mAOpt.Loch = MNew.VectorXZ((MinRedP1 + MinVolP1) / 2, (MinRedP2 + MinVolP2) / 2)
@@ -842,10 +843,10 @@ Public Sub SetAbstandLochOpt(ByVal A As EAbstand, Optional bl As Blech) ', Optio
 End Sub
 
 Public Sub SyncAbstandLochSel(Optional ByVal br5 As Boolean = False)
-    Set mASel.Loch = IIf(br5, MNew.VectorXZ(RoundUp5(mAOpt.Loch.X, 0), RoundUp5(mAOpt.Loch.Z, 0)), MNew.VectorXZCopy(mAOpt.Loch))
+    Set mASel.Loch = IIf(br5, MNew.VectorXZ(MMath.RoundUp5(mAOpt.Loch.x, 0), MMath.RoundUp5(mAOpt.Loch.z, 0)), MNew.VectorXZCopy(mAOpt.Loch))
 End Sub
 Public Sub SyncAbstandRandSel(Optional ByVal br5 As Boolean = False)
-    Set mASel.Rand = IIf(br5, MNew.VectorXZ(RoundUp5(mAOpt.Rand.X, 0), RoundUp5(mAOpt.Rand.Z, 0)), MNew.VectorXZCopy(mAOpt.Rand))
+    Set mASel.Rand = IIf(br5, MNew.VectorXZ(MMath.RoundUp5(mAOpt.Rand.x, 0), MMath.RoundUp5(mAOpt.Rand.z, 0)), MNew.VectorXZCopy(mAOpt.Rand))
 End Sub
 
 'OM 2016_10_24: durch ToStr ersetzt
@@ -923,20 +924,20 @@ Friend Function ToStr() As String
     n = m_N.AbkNameGrenzlochleibungskraft
     v = GrenzlochleibungskraftLA
     If v > 0 Then
-        s = s & "  Grenzlochleibg.LA " & n & ": " & Round(v, 2) & "[kN]" & vbCrLf
+        s = s & "  Grenzlochleibg.LA " & n & ": " & MMath.RRound(v, 2) & "[kN]" & vbCrLf
         If m_gllkMainLA > 0 Then _
             s = s & "    Maﬂgebender Tr‰ger " & ETrMainLR_ToStr(m_gllkMainLA) & vbCrLf
     End If
     v = GrenzlochleibungskraftRA
     If v > 0 Then
-        s = s & "  Grenzlochleibg.RA " & n & ": " & Round(v, 2) & "[kN]" & vbCrLf
+        s = s & "  Grenzlochleibg.RA " & n & ": " & MMath.RRound(v, 2) & "[kN]" & vbCrLf
         If m_gllkMainRA > 0 Then _
             s = s & "    Maﬂgebender Tr‰ger " & ETrMainLR_ToStr(m_gllkMainRA) & vbCrLf
     End If
     n = m_N.AbkNameGrenzdurchstanzkraft
     v = Grenzdurchstanzkraft
     If Me.Schraube(0, 0).IsVorgespannt Then
-        s = s & "  Grenzdurchstanzkraft " & n & ": " & Round(v, 1) & "[kN]" & vbCrLf
+        s = s & "  Grenzdurchstanzkraft " & n & ": " & MMath.RRound(v, 1) & "[kN]" & vbCrLf
         If m_gllkMainRA > 0 Then _
             s = s & "    Maﬂgebender Tr‰ger " & ETrMainLR_ToStr(m_gdstMain) & vbCrLf
     End If
@@ -944,22 +945,22 @@ Friend Function ToStr() As String
     n = m_N.AbkNameBlockversagenskraftNzentr
     v = BlockversagenNzentr
     If IsPositive(v) Then
-        s = s & "  Blockversagen " & n & ": " & Round(v, 1) & "[kN]" & vbCrLf
+        s = s & "  Blockversagen " & n & ": " & MMath.RRound(v, 1) & "[kN]" & vbCrLf
         If m_bvnzMain > 0 Then _
             s = s & "    Maﬂgebender Tr‰ger " & ETrMainLR_ToStr(m_bvnzMain) & vbCrLf
     End If
     n = m_N.AbkNameBlockversagenskraftVexztr
     v = BlockversagenVexztr
     If IsPositive(v) Then
-        s = s & "  Blockversagen " & n & ": " & Round(v, 1) & "[kN]" & vbCrLf
+        s = s & "  Blockversagen " & n & ": " & MMath.RRound(v, 1) & "[kN]" & vbCrLf
         If m_bvveMain > 0 Then _
             s = s & "    Maﬂgebender Tr‰ger " & ETrMainLR_ToStr(m_bvveMain) & vbCrLf
     End If
-    s = s & "  Polares Tr‰gheitsmoment Ip: " & Round(m_Ip, 6) & vbCrLf
+    s = s & "  Polares Tr‰gheitsmoment Ip: " & MMath.RRound(m_Ip, 6) & vbCrLf
 
     If Not mEkd Is Nothing Then
         'SetVxVz om 2016_11_29 ???
-        s = s & "  Max. Schraubenbelastung: " & Round(Me.Rmax, 3) & " kN" & vbCrLf
+        s = s & "  Max. Schraubenbelastung: " & MMath.RRound(Me.Rmax, 3) & " kN" & vbCrLf
     End If
 
     ToStr = s

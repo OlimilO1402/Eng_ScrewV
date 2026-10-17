@@ -190,16 +190,16 @@ End Property
 
 'Maximale Abstände volle Tragkraft
 Public Function MaxE1() As Double 'AbstandRandX
-    MaxE1 = RoundDown(4 * m_t + 40)
+    MaxE1 = MMath.RoundDown(4 * m_t + 40)
 End Function
 Public Function MaxE2() As Double 'AbstandRandZ
-    MaxE2 = RoundDown(4 * m_t + 40)
+    MaxE2 = MMath.RoundDown(4 * m_t + 40)
 End Function
 Public Function MaxP1() As Double 'AbstandLochX aka e_0
-    MaxP1 = RoundDown(Min(14 * m_t, 200))
+    MaxP1 = MMath.RoundDown(Min(14 * m_t, 200))
 End Function
 Public Function MaxP2() As Double 'AbstandLochZ aka e_3
-    MaxP2 = RoundDown(Min(14 * m_t, 200))
+    MaxP2 = MMath.RoundDown(Min(14 * m_t, 200))
 End Function
 
 'OM 2016_10_24: durch ToStr ersetzt
