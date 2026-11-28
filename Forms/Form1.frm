@@ -1,17 +1,709 @@
 VERSION 5.00
 Begin VB.Form frmSchrauben 
    Caption         =   "Form1"
-   ClientHeight    =   11670
+   ClientHeight    =   14490
    ClientLeft      =   450
    ClientTop       =   1095
    ClientWidth     =   18000
+   BeginProperty Font 
+      Name            =   "Segoe UI"
+      Size            =   9.75
+      Charset         =   0
+      Weight          =   400
+      Underline       =   0   'False
+      Italic          =   0   'False
+      Strikethrough   =   0   'False
+   EndProperty
    Icon            =   "Form1.frx":0000
    LinkTopic       =   "Form1"
-   ScaleHeight     =   11670
+   ScaleHeight     =   14490
    ScaleWidth      =   18000
+   Begin VB.PictureBox Picture1 
+      Appearance      =   0  '2D
+      BackColor       =   &H80000005&
+      BorderStyle     =   0  'Kein
+      ForeColor       =   &H80000008&
+      Height          =   14535
+      Left            =   0
+      ScaleHeight     =   14535
+      ScaleWidth      =   3855
+      TabIndex        =   12
+      Top             =   0
+      Width           =   3855
+      Begin VB.PictureBox Picture6 
+         Appearance      =   0  '2D
+         BackColor       =   &H00FFC0C0&
+         BorderStyle     =   0  'Kein
+         ForeColor       =   &H80000008&
+         Height          =   1335
+         Left            =   0
+         ScaleHeight     =   1335
+         ScaleWidth      =   3255
+         TabIndex        =   81
+         Top             =   10320
+         Width           =   3255
+         Begin VB.ComboBox CmBAbstLoch 
+            Height          =   375
+            Left            =   2160
+            TabIndex        =   84
+            Top             =   480
+            Width           =   975
+         End
+         Begin VB.ComboBox CmBAbstRand 
+            Height          =   375
+            Left            =   2160
+            TabIndex        =   83
+            Top             =   0
+            Width           =   975
+         End
+         Begin VB.CheckBox CkUpdateAbstand 
+            Caption         =   "Abstände aktualisieren"
+            Height          =   255
+            Left            =   240
+            TabIndex        =   82
+            Top             =   960
+            Width           =   2655
+         End
+         Begin VB.Label LbAbstLoch 
+            AutoSize        =   -1  'True
+            Caption         =   "Setze Abstand Loch"
+            Height          =   255
+            Left            =   120
+            TabIndex        =   86
+            Top             =   480
+            Width           =   1710
+         End
+         Begin VB.Label LbAbstRand 
+            AutoSize        =   -1  'True
+            Caption         =   "Setze Abstand Rand"
+            Height          =   255
+            Left            =   120
+            TabIndex        =   85
+            Top             =   0
+            Width           =   1755
+         End
+      End
+      Begin VB.PictureBox PnlLoads 
+         BorderStyle     =   0  'Kein
+         Height          =   1935
+         Left            =   0
+         ScaleHeight     =   1935
+         ScaleWidth      =   3255
+         TabIndex        =   70
+         Top             =   11640
+         Width           =   3255
+         Begin VB.TextBox TxMomentEd 
+            Alignment       =   1  'Rechts
+            Height          =   375
+            Left            =   2160
+            TabIndex        =   75
+            Top             =   360
+            Width           =   855
+         End
+         Begin VB.TextBox TxQuerkraftEd 
+            Alignment       =   1  'Rechts
+            Height          =   375
+            Left            =   2160
+            TabIndex        =   74
+            Top             =   720
+            Width           =   855
+         End
+         Begin VB.TextBox TxNormalkraftEd 
+            Alignment       =   1  'Rechts
+            Height          =   375
+            Left            =   2160
+            TabIndex        =   73
+            Top             =   1080
+            Width           =   855
+         End
+         Begin VB.TextBox TxOffZ 
+            Alignment       =   1  'Rechts
+            Height          =   375
+            Left            =   2160
+            TabIndex        =   72
+            Top             =   1440
+            Width           =   855
+         End
+         Begin VB.TextBox TxOffX 
+            Alignment       =   1  'Rechts
+            Height          =   375
+            Left            =   1200
+            TabIndex        =   71
+            Top             =   1440
+            Width           =   855
+         End
+         Begin VB.Label Label7 
+            Caption         =   "Moment [kNm]"
+            Height          =   255
+            Left            =   120
+            TabIndex        =   80
+            Top             =   360
+            Width           =   1575
+         End
+         Begin VB.Label Label8 
+            Caption         =   "Querkraft [kN]"
+            Height          =   255
+            Left            =   120
+            TabIndex        =   79
+            Top             =   720
+            Width           =   1575
+         End
+         Begin VB.Label Label9 
+            Caption         =   "Normalkraft [kN]"
+            Height          =   255
+            Left            =   120
+            TabIndex        =   78
+            Top             =   1080
+            Width           =   1575
+         End
+         Begin VB.Label Label10 
+            Caption         =   "Offset x,z"
+            Height          =   255
+            Left            =   120
+            TabIndex        =   77
+            Top             =   1440
+            Width           =   735
+         End
+         Begin VB.Label Label6 
+            AutoSize        =   -1  'True
+            Caption         =   "Lasten Bemessungswerte:"
+            Height          =   255
+            Left            =   120
+            TabIndex        =   76
+            Top             =   0
+            Width           =   2220
+         End
+      End
+      Begin VB.PictureBox Picture4 
+         Appearance      =   0  '2D
+         BackColor       =   &H00C0FFFF&
+         BorderStyle     =   0  'Kein
+         ForeColor       =   &H80000008&
+         Height          =   2295
+         Left            =   0
+         ScaleHeight     =   2295
+         ScaleWidth      =   3375
+         TabIndex        =   49
+         Top             =   4920
+         Width           =   3375
+         Begin VB.CheckBox CkRoundUp5 
+            Caption         =   "auf 5mm aufrunden"
+            Height          =   255
+            Left            =   120
+            TabIndex        =   62
+            Top             =   1920
+            Width           =   2655
+         End
+         Begin VB.TextBox TxLZ 
+            Alignment       =   1  'Rechts
+            Height          =   375
+            Left            =   1680
+            TabIndex        =   60
+            Top             =   1440
+            Width           =   615
+         End
+         Begin VB.TextBox TxLX 
+            Alignment       =   1  'Rechts
+            Height          =   375
+            Left            =   840
+            TabIndex        =   57
+            Top             =   960
+            Width           =   615
+         End
+         Begin VB.TextBox TxRX 
+            Alignment       =   1  'Rechts
+            Height          =   375
+            Left            =   2640
+            TabIndex        =   56
+            Top             =   960
+            Width           =   615
+         End
+         Begin VB.TextBox TxRZ 
+            Alignment       =   1  'Rechts
+            Height          =   375
+            Left            =   1680
+            TabIndex        =   52
+            Top             =   480
+            Width           =   615
+         End
+         Begin VB.TextBox TxNZ 
+            Alignment       =   1  'Rechts
+            Height          =   375
+            Left            =   2640
+            TabIndex        =   51
+            Top             =   0
+            Width           =   615
+         End
+         Begin VB.TextBox TxNX 
+            Alignment       =   1  'Rechts
+            Height          =   375
+            Left            =   840
+            TabIndex        =   50
+            Top             =   0
+            Width           =   615
+         End
+         Begin VB.Label LbLZ 
+            AutoSize        =   -1  'True
+            BackStyle       =   0  'Transparent
+            Caption         =   "Loch-z"
+            Height          =   255
+            Left            =   840
+            TabIndex        =   61
+            Top             =   1440
+            Width           =   690
+         End
+         Begin VB.Label LbLX 
+            AutoSize        =   -1  'True
+            BackStyle       =   0  'Transparent
+            Caption         =   "Loch-x"
+            Height          =   255
+            Left            =   120
+            TabIndex        =   59
+            Top             =   960
+            Width           =   570
+         End
+         Begin VB.Label LbRX 
+            AutoSize        =   -1  'True
+            BackStyle       =   0  'Transparent
+            Caption         =   "Rand-x"
+            Height          =   255
+            Left            =   1680
+            TabIndex        =   58
+            Top             =   960
+            Width           =   735
+         End
+         Begin VB.Label LbRZ 
+            AutoSize        =   -1  'True
+            BackStyle       =   0  'Transparent
+            Caption         =   "Rand-z"
+            Height          =   255
+            Left            =   720
+            TabIndex        =   55
+            Top             =   480
+            Width           =   735
+         End
+         Begin VB.Label LbNZ 
+            AutoSize        =   -1  'True
+            BackStyle       =   0  'Transparent
+            Caption         =   "nz"
+            Height          =   255
+            Left            =   2160
+            TabIndex        =   54
+            Top             =   0
+            Width           =   195
+         End
+         Begin VB.Label LbNX 
+            AutoSize        =   -1  'True
+            BackStyle       =   0  'Transparent
+            Caption         =   "nx"
+            Height          =   255
+            Left            =   240
+            TabIndex        =   53
+            Top             =   0
+            Width           =   195
+         End
+      End
+      Begin VB.PictureBox PnlSG 
+         BorderStyle     =   0  'Kein
+         Height          =   3015
+         Left            =   0
+         ScaleHeight     =   3015
+         ScaleWidth      =   3255
+         TabIndex        =   38
+         Top             =   7320
+         Width           =   3255
+         Begin VB.PictureBox Picture5 
+            Appearance      =   0  '2D
+            BackColor       =   &H00FFFFC0&
+            BorderStyle     =   0  'Kein
+            ForeColor       =   &H80000008&
+            Height          =   975
+            Left            =   0
+            ScaleHeight     =   975
+            ScaleWidth      =   3255
+            TabIndex        =   63
+            Top             =   2040
+            Width           =   3255
+            Begin VB.ComboBox CBBRStahl 
+               Height          =   375
+               ItemData        =   "Form1.frx":8882
+               Left            =   2160
+               List            =   "Form1.frx":8884
+               TabIndex        =   68
+               Top             =   480
+               Width           =   975
+            End
+            Begin VB.TextBox TxBRh 
+               Alignment       =   1  'Rechts
+               Height          =   375
+               Left            =   960
+               TabIndex        =   65
+               Top             =   0
+               Width           =   615
+            End
+            Begin VB.TextBox TxBRt 
+               Alignment       =   1  'Rechts
+               Height          =   375
+               Left            =   2520
+               TabIndex        =   64
+               Top             =   0
+               Width           =   615
+            End
+            Begin VB.Label LbBRS 
+               AutoSize        =   -1  'True
+               BackStyle       =   0  'Transparent
+               Caption         =   "Stahlsorte"
+               Height          =   255
+               Left            =   120
+               TabIndex        =   69
+               Top             =   600
+               Width           =   870
+            End
+            Begin VB.Label LbBRh 
+               AutoSize        =   -1  'True
+               BackStyle       =   0  'Transparent
+               Caption         =   "Höhe h"
+               Height          =   255
+               Left            =   120
+               TabIndex        =   67
+               Top             =   0
+               Width           =   630
+            End
+            Begin VB.Label LbBRt 
+               AutoSize        =   -1  'True
+               BackStyle       =   0  'Transparent
+               Caption         =   "Dicke t"
+               Height          =   255
+               Left            =   1680
+               TabIndex        =   66
+               Top             =   0
+               Width           =   585
+            End
+         End
+         Begin VB.CheckBox CkBBeamLeft 
+            Caption         =   "Träger von Links (FL)"
+            Height          =   255
+            Left            =   120
+            TabIndex        =   48
+            Top             =   0
+            Width           =   2535
+         End
+         Begin VB.CheckBox CkBBeamRight 
+            Caption         =   "Träger von Rechts (FL)"
+            Height          =   255
+            Left            =   120
+            TabIndex        =   47
+            Top             =   1680
+            Width           =   2535
+         End
+         Begin VB.PictureBox PnlBL 
+            Appearance      =   0  '2D
+            BackColor       =   &H00C0FFC0&
+            BorderStyle     =   0  'Kein
+            BeginProperty Font 
+               Name            =   "MS Sans Serif"
+               Size            =   8.25
+               Charset         =   0
+               Weight          =   400
+               Underline       =   0   'False
+               Italic          =   0   'False
+               Strikethrough   =   0   'False
+            EndProperty
+            ForeColor       =   &H80000008&
+            Height          =   1335
+            Left            =   0
+            ScaleHeight     =   1335
+            ScaleWidth      =   3255
+            TabIndex        =   39
+            Top             =   360
+            Width           =   3255
+            Begin VB.CheckBox CkZange 
+               Caption         =   "Träger Links ist Zange"
+               Height          =   255
+               Left            =   120
+               TabIndex        =   43
+               Top             =   960
+               Width           =   2535
+            End
+            Begin VB.TextBox TxBLt 
+               Alignment       =   1  'Rechts
+               Height          =   375
+               Left            =   2520
+               TabIndex        =   42
+               Top             =   0
+               Width           =   615
+            End
+            Begin VB.TextBox TxBLh 
+               Alignment       =   1  'Rechts
+               Height          =   375
+               Left            =   840
+               TabIndex        =   41
+               Top             =   0
+               Width           =   615
+            End
+            Begin VB.ComboBox CBBLStahl 
+               Height          =   375
+               ItemData        =   "Form1.frx":8886
+               Left            =   1680
+               List            =   "Form1.frx":8888
+               TabIndex        =   40
+               Top             =   480
+               Width           =   975
+            End
+            Begin VB.Label LbBLt 
+               AutoSize        =   -1  'True
+               BackStyle       =   0  'Transparent
+               Caption         =   "Dicke t"
+               Height          =   255
+               Left            =   1680
+               TabIndex        =   46
+               Top             =   0
+               Width           =   585
+            End
+            Begin VB.Label LbBLh 
+               AutoSize        =   -1  'True
+               BackStyle       =   0  'Transparent
+               Caption         =   "Höhe h"
+               Height          =   255
+               Left            =   120
+               TabIndex        =   45
+               Top             =   0
+               Width           =   630
+            End
+            Begin VB.Label LbBLS 
+               AutoSize        =   -1  'True
+               BackStyle       =   0  'Transparent
+               Caption         =   "Stahlsorte"
+               Height          =   255
+               Left            =   120
+               TabIndex        =   44
+               Top             =   480
+               Width           =   870
+            End
+         End
+      End
+      Begin VB.CheckBox CkBBoltGroup 
+         Caption         =   "Schraubengruppe"
+         Height          =   255
+         Left            =   120
+         TabIndex        =   37
+         Top             =   4560
+         Width           =   2535
+      End
+      Begin VB.PictureBox Picture3 
+         Appearance      =   0  '2D
+         BackColor       =   &H00C0E0FF&
+         BorderStyle     =   0  'Kein
+         ForeColor       =   &H80000008&
+         Height          =   735
+         Left            =   0
+         ScaleHeight     =   735
+         ScaleWidth      =   3375
+         TabIndex        =   32
+         Top             =   3720
+         Width           =   3375
+         Begin VB.CheckBox CkDrawHole 
+            Caption         =   "Schraubenloch"
+            Height          =   255
+            Left            =   1440
+            TabIndex        =   35
+            Top             =   0
+            Width           =   1695
+         End
+         Begin VB.CheckBox CkDrawUScheibe 
+            Caption         =   "U-Scheibe"
+            Height          =   255
+            Left            =   120
+            TabIndex        =   34
+            Top             =   360
+            Width           =   1215
+         End
+         Begin VB.CheckBox CkDrawMutter 
+            Caption         =   "Mutter"
+            Height          =   255
+            Left            =   1440
+            TabIndex        =   33
+            Top             =   360
+            Width           =   1455
+         End
+         Begin VB.Label Label5 
+            AutoSize        =   -1  'True
+            BackStyle       =   0  'Transparent
+            Caption         =   "Zeichne:"
+            Height          =   255
+            Left            =   120
+            TabIndex        =   36
+            Top             =   0
+            Width           =   705
+         End
+      End
+      Begin VB.PictureBox Picture2 
+         Appearance      =   0  '2D
+         BackColor       =   &H00C0C0FF&
+         BorderStyle     =   0  'Kein
+         ForeColor       =   &H80000008&
+         Height          =   3135
+         Left            =   0
+         ScaleHeight     =   3135
+         ScaleWidth      =   3375
+         TabIndex        =   15
+         Top             =   600
+         Width           =   3375
+         Begin VB.CheckBox CkBPass 
+            Caption         =   "Passschr."
+            Height          =   255
+            Left            =   120
+            TabIndex        =   30
+            Top             =   1080
+            Width           =   1215
+         End
+         Begin VB.ComboBox CBLochart 
+            Height          =   375
+            Left            =   960
+            TabIndex        =   29
+            Top             =   2640
+            Width           =   1095
+         End
+         Begin VB.CheckBox CkBIsVert 
+            Caption         =   "Vert."
+            Height          =   255
+            Left            =   2280
+            TabIndex        =   28
+            Top             =   2640
+            Width           =   735
+         End
+         Begin VB.CheckBox CkSFSchaft 
+            Caption         =   "Scherfuge im Schaft"
+            Height          =   255
+            Left            =   120
+            TabIndex        =   27
+            Top             =   1440
+            Width           =   2295
+         End
+         Begin VB.CheckBox CkSenk 
+            Caption         =   "Senkkopf"
+            Height          =   255
+            Left            =   1680
+            TabIndex        =   26
+            Top             =   1080
+            Width           =   1095
+         End
+         Begin VB.CheckBox CkVorgesp 
+            Caption         =   "Vorgespannt"
+            Height          =   255
+            Left            =   1440
+            TabIndex        =   25
+            Top             =   2280
+            Width           =   1575
+         End
+         Begin VB.CheckBox CkGleitf 
+            Caption         =   "Gleitfest"
+            Height          =   255
+            Left            =   120
+            TabIndex        =   24
+            Top             =   1800
+            Width           =   1215
+         End
+         Begin VB.ComboBox CbGleitGZ 
+            Height          =   375
+            Left            =   1440
+            TabIndex        =   23
+            Top             =   1800
+            Width           =   855
+         End
+         Begin VB.CheckBox CkZug 
+            Caption         =   "Zugverb."
+            Height          =   255
+            Left            =   120
+            TabIndex        =   22
+            Top             =   2280
+            Width           =   1215
+         End
+         Begin VB.ComboBox CbGFKmue 
+            Height          =   375
+            Left            =   2400
+            TabIndex        =   21
+            Top             =   1800
+            Width           =   855
+         End
+         Begin VB.ComboBox CBGüte 
+            Height          =   375
+            Left            =   1560
+            TabIndex        =   19
+            Top             =   480
+            Width           =   735
+         End
+         Begin VB.CheckBox CkSFKAlle 
+            Caption         =   "alle"
+            Height          =   255
+            Left            =   2400
+            TabIndex        =   18
+            Top             =   480
+            Width           =   615
+         End
+         Begin VB.ComboBox CBDurchmesser 
+            Height          =   375
+            ItemData        =   "Form1.frx":888A
+            Left            =   2400
+            List            =   "Form1.frx":888C
+            TabIndex        =   16
+            Top             =   0
+            Width           =   855
+         End
+         Begin VB.Label Label3 
+            AutoSize        =   -1  'True
+            BackStyle       =   0  'Transparent
+            Caption         =   "Lochart"
+            Height          =   255
+            Left            =   120
+            TabIndex        =   31
+            Top             =   2640
+            Width           =   645
+         End
+         Begin VB.Label Label2 
+            AutoSize        =   -1  'True
+            BackStyle       =   0  'Transparent
+            Caption         =   "Schraubengüte"
+            Height          =   255
+            Left            =   120
+            TabIndex        =   20
+            Top             =   480
+            Width           =   1305
+         End
+         Begin VB.Label Label1 
+            AutoSize        =   -1  'True
+            BackStyle       =   0  'Transparent
+            Caption         =   "Schraubendurchmesser"
+            Height          =   255
+            Left            =   120
+            TabIndex        =   17
+            Top             =   0
+            Width           =   2040
+         End
+      End
+      Begin VB.ComboBox CbNorm 
+         Height          =   375
+         ItemData        =   "Form1.frx":888E
+         Left            =   960
+         List            =   "Form1.frx":8890
+         TabIndex        =   13
+         Top             =   120
+         Width           =   2295
+      End
+      Begin VB.Label Label4 
+         AutoSize        =   -1  'True
+         BackStyle       =   0  'Transparent
+         Caption         =   "Norm"
+         Height          =   255
+         Left            =   120
+         TabIndex        =   14
+         Top             =   120
+         Width           =   510
+      End
+   End
    Begin VB.ListBox LBSchraube 
       BeginProperty Font 
-         Name            =   "Courier New"
+         Name            =   "Consolas"
          Size            =   9
          Charset         =   0
          Weight          =   400
@@ -19,681 +711,144 @@ Begin VB.Form frmSchrauben
          Italic          =   0   'False
          Strikethrough   =   0   'False
       EndProperty
-      Height          =   4110
-      Left            =   5160
-      TabIndex        =   51
-      Top             =   4320
+      Height          =   4050
+      Left            =   6240
+      TabIndex        =   7
+      Top             =   4680
       Width           =   4695
    End
    Begin VB.TextBox Text1 
+      BeginProperty Font 
+         Name            =   "MS Sans Serif"
+         Size            =   8.25
+         Charset         =   0
+         Weight          =   400
+         Underline       =   0   'False
+         Italic          =   0   'False
+         Strikethrough   =   0   'False
+      EndProperty
       Height          =   2175
-      Left            =   5880
+      Left            =   6720
       MultiLine       =   -1  'True
-      TabIndex        =   49
-      Text            =   "Form1.frx":8882
-      Top             =   600
+      TabIndex        =   6
+      Text            =   "Form1.frx":8892
+      Top             =   1200
       Width           =   4215
    End
    Begin VB.TextBox TBSchraube 
       BeginProperty Font 
-         Name            =   "Courier New"
-         Size            =   9
+         Name            =   "Consolas"
+         Size            =   9.75
          Charset         =   0
          Weight          =   400
          Underline       =   0   'False
          Italic          =   0   'False
          Strikethrough   =   0   'False
       EndProperty
-      Height          =   9855
-      Left            =   2880
+      Height          =   11415
+      Left            =   13320
       MultiLine       =   -1  'True
       ScrollBars      =   3  'Beides
-      TabIndex        =   78
-      Text            =   "Form1.frx":8888
-      Top             =   480
+      TabIndex        =   11
+      Text            =   "Form1.frx":8898
+      Top             =   600
       Width           =   4695
-   End
-   Begin VB.TextBox TxOffX 
-      Alignment       =   1  'Rechts
-      Height          =   285
-      Left            =   960
-      TabIndex        =   41
-      Top             =   11280
-      Width           =   855
-   End
-   Begin VB.TextBox TxOffZ 
-      Alignment       =   1  'Rechts
-      Height          =   285
-      Left            =   1920
-      TabIndex        =   42
-      Top             =   11280
-      Width           =   855
    End
    Begin VB.CheckBox CkPdfQuer 
       Caption         =   "Querformat"
       Height          =   255
-      Left            =   7800
-      TabIndex        =   76
+      Left            =   8640
+      TabIndex        =   10
       Top             =   120
-      Width           =   1215
-   End
-   Begin VB.TextBox TxNormalkraftEd 
-      Alignment       =   1  'Rechts
-      Height          =   285
-      Left            =   1920
-      TabIndex        =   40
-      Top             =   10920
-      Width           =   855
-   End
-   Begin VB.TextBox TxQuerkraftEd 
-      Alignment       =   1  'Rechts
-      Height          =   285
-      Left            =   1920
-      TabIndex        =   39
-      Top             =   10560
-      Width           =   855
-   End
-   Begin VB.TextBox TxMomentEd 
-      Alignment       =   1  'Rechts
-      Height          =   285
-      Left            =   1920
-      TabIndex        =   38
-      Top             =   10200
-      Width           =   855
+      Width           =   1455
    End
    Begin VB.ComboBox CbZoom 
-      Height          =   315
-      Left            =   9360
-      TabIndex        =   47
+      Height          =   375
+      Left            =   10200
+      TabIndex        =   4
       Text            =   "Combo1"
       Top             =   120
       Width           =   975
    End
    Begin VB.OptionButton OpErgGra 
       Caption         =   "Erg | Gra"
-      Height          =   375
-      Left            =   5040
+      Height          =   390
+      Left            =   6000
       Style           =   1  'Grafisch
-      TabIndex        =   45
+      TabIndex        =   2
       Top             =   120
       Width           =   1095
    End
-   Begin VB.ComboBox CbGFKmue 
-      Height          =   315
-      Left            =   1920
-      TabIndex        =   10
-      Top             =   1920
-      Width           =   855
-   End
-   Begin VB.CheckBox CkDrawMutter 
-      Caption         =   "Mutter"
-      Height          =   255
-      Left            =   1440
-      TabIndex        =   17
-      Top             =   3360
-      Width           =   855
-   End
-   Begin VB.CheckBox CkDrawUScheibe 
-      Caption         =   "U-Scheibe"
-      Height          =   255
-      Left            =   120
-      TabIndex        =   16
-      Top             =   3360
-      Width           =   1215
-   End
-   Begin VB.CheckBox CkSFKAlle 
-      Caption         =   "alle"
-      Height          =   255
-      Left            =   2160
-      TabIndex        =   4
-      Top             =   840
-      Width           =   615
-   End
    Begin VB.CommandButton BtnOptions 
       Caption         =   "Optionen"
-      Height          =   375
-      Left            =   6360
-      TabIndex        =   46
+      Height          =   390
+      Left            =   7320
+      TabIndex        =   3
       Top             =   120
       Width           =   1095
    End
    Begin VB.OptionButton OpGrafik 
       Caption         =   "Grafik"
-      Height          =   375
-      Left            =   3960
+      Height          =   390
+      Left            =   4920
       Style           =   1  'Grafisch
-      TabIndex        =   44
+      TabIndex        =   1
       Top             =   120
       Width           =   1095
    End
    Begin VB.OptionButton OpCalc 
       Caption         =   "Ergebnisse"
-      Height          =   375
-      Left            =   2880
+      Height          =   390
+      Left            =   3840
       Style           =   1  'Grafisch
-      TabIndex        =   43
+      TabIndex        =   0
       Top             =   120
       Width           =   1095
-   End
-   Begin VB.CheckBox CkZug 
-      Caption         =   "Zugverb."
-      Height          =   255
-      Left            =   120
-      TabIndex        =   11
-      Top             =   2280
-      Width           =   1215
-   End
-   Begin VB.ComboBox CbGleitGZ 
-      Height          =   315
-      Left            =   1080
-      TabIndex        =   9
-      Top             =   1920
-      Width           =   855
-   End
-   Begin VB.CheckBox CkGleitf 
-      Caption         =   "Gleitfest"
-      Height          =   255
-      Left            =   120
-      TabIndex        =   8
-      Top             =   1920
-      Width           =   975
-   End
-   Begin VB.CheckBox CkVorgesp 
-      Caption         =   "Vorgespannt"
-      Height          =   255
-      Left            =   1440
-      TabIndex        =   12
-      Top             =   2280
-      Width           =   1215
-   End
-   Begin VB.CheckBox CkSenk 
-      Caption         =   "Senkkopf"
-      Height          =   255
-      Left            =   1440
-      TabIndex        =   6
-      Top             =   1200
-      Width           =   1095
-   End
-   Begin VB.CheckBox CkSFSchaft 
-      Caption         =   "Scherfuge im Schaft"
-      Height          =   255
-      Left            =   120
-      TabIndex        =   7
-      Top             =   1560
-      Width           =   1815
-   End
-   Begin VB.ComboBox CbNorm 
-      Height          =   315
-      ItemData        =   "Form1.frx":888E
-      Left            =   1080
-      List            =   "Form1.frx":8890
-      TabIndex        =   1
-      Top             =   120
-      Width           =   1695
-   End
-   Begin VB.PictureBox PnlSG 
-      BorderStyle     =   0  'Kein
-      Height          =   5535
-      Left            =   0
-      ScaleHeight     =   5535
-      ScaleWidth      =   2775
-      TabIndex        =   53
-      Top             =   4080
-      Width           =   2775
-      Begin VB.PictureBox PnlBL 
-         BorderStyle     =   0  'Kein
-         Height          =   975
-         Left            =   120
-         ScaleHeight     =   975
-         ScaleWidth      =   2775
-         TabIndex        =   72
-         Top             =   2160
-         Width           =   2775
-         Begin VB.ComboBox CBBLStahl 
-            Height          =   315
-            ItemData        =   "Form1.frx":8892
-            Left            =   1680
-            List            =   "Form1.frx":8894
-            TabIndex        =   29
-            Top             =   360
-            Width           =   975
-         End
-         Begin VB.TextBox TxBLh 
-            Alignment       =   1  'Rechts
-            Height          =   285
-            Left            =   600
-            TabIndex        =   27
-            Top             =   0
-            Width           =   615
-         End
-         Begin VB.TextBox TxBLt 
-            Alignment       =   1  'Rechts
-            Height          =   285
-            Left            =   2040
-            TabIndex        =   28
-            Top             =   0
-            Width           =   615
-         End
-         Begin VB.CheckBox CkZange 
-            Caption         =   "Träger Links ist Zange"
-            Height          =   255
-            Left            =   0
-            TabIndex        =   30
-            Top             =   720
-            Width           =   2535
-         End
-         Begin VB.Label LbBLS 
-            AutoSize        =   -1  'True
-            Caption         =   "Stahlsorte"
-            Height          =   195
-            Left            =   0
-            TabIndex        =   75
-            Top             =   360
-            Width           =   705
-         End
-         Begin VB.Label LbBLh 
-            AutoSize        =   -1  'True
-            Caption         =   "Höhe h"
-            Height          =   195
-            Left            =   0
-            TabIndex        =   74
-            Top             =   0
-            Width           =   525
-         End
-         Begin VB.Label LbBLt 
-            AutoSize        =   -1  'True
-            Caption         =   "Dicke t"
-            Height          =   195
-            Left            =   1440
-            TabIndex        =   73
-            Top             =   0
-            Width           =   510
-         End
-      End
-      Begin VB.CheckBox CkRoundUp5 
-         Caption         =   "auf 5mm aufrunden"
-         Height          =   255
-         Left            =   120
-         TabIndex        =   25
-         Top             =   1440
-         Width           =   2655
-      End
-      Begin VB.CheckBox CkUpdateAbstand 
-         Caption         =   "Abstände aktualisieren"
-         Height          =   255
-         Left            =   120
-         TabIndex        =   37
-         Top             =   5280
-         Width           =   2655
-      End
-      Begin VB.ComboBox CmBAbstLoch 
-         Height          =   315
-         Left            =   1800
-         TabIndex        =   36
-         Top             =   4920
-         Width           =   975
-      End
-      Begin VB.ComboBox CmBAbstRand 
-         Height          =   315
-         Left            =   1800
-         TabIndex        =   35
-         Top             =   4560
-         Width           =   975
-      End
-      Begin VB.CheckBox CkBBeamRight 
-         Caption         =   "Träger von Rechts (FL)"
-         Height          =   255
-         Left            =   120
-         TabIndex        =   31
-         Top             =   3360
-         Width           =   2535
-      End
-      Begin VB.TextBox TxBRt 
-         Alignment       =   1  'Rechts
-         Height          =   285
-         Left            =   2160
-         TabIndex        =   33
-         Top             =   3720
-         Width           =   615
-      End
-      Begin VB.TextBox TxBRh 
-         Alignment       =   1  'Rechts
-         Height          =   285
-         Left            =   720
-         TabIndex        =   32
-         Top             =   3720
-         Width           =   615
-      End
-      Begin VB.ComboBox CBBRStahl 
-         Height          =   315
-         ItemData        =   "Form1.frx":8896
-         Left            =   1800
-         List            =   "Form1.frx":8898
-         TabIndex        =   34
-         Top             =   4080
-         Width           =   975
-      End
-      Begin VB.CheckBox CkBBeamLeft 
-         Caption         =   "Träger von Links (FL)"
-         Height          =   255
-         Left            =   120
-         TabIndex        =   26
-         Top             =   1800
-         Width           =   2535
-      End
-      Begin VB.TextBox TxNX 
-         Alignment       =   1  'Rechts
-         Height          =   285
-         Left            =   720
-         TabIndex        =   19
-         Top             =   0
-         Width           =   615
-      End
-      Begin VB.TextBox TxNZ 
-         Alignment       =   1  'Rechts
-         Height          =   285
-         Left            =   2160
-         TabIndex        =   20
-         Top             =   0
-         Width           =   615
-      End
-      Begin VB.TextBox TxRX 
-         Alignment       =   1  'Rechts
-         Height          =   285
-         Left            =   2160
-         TabIndex        =   23
-         Top             =   720
-         Width           =   615
-      End
-      Begin VB.TextBox TxLX 
-         Alignment       =   1  'Rechts
-         Height          =   285
-         Left            =   720
-         TabIndex        =   22
-         Top             =   720
-         Width           =   615
-      End
-      Begin VB.TextBox TxRZ 
-         Alignment       =   1  'Rechts
-         Height          =   285
-         Left            =   1440
-         TabIndex        =   21
-         Top             =   360
-         Width           =   615
-      End
-      Begin VB.TextBox TxLZ 
-         Alignment       =   1  'Rechts
-         Height          =   285
-         Left            =   1440
-         TabIndex        =   24
-         Top             =   1080
-         Width           =   615
-      End
-      Begin VB.Label LbAbstLoch 
-         AutoSize        =   -1  'True
-         Caption         =   "Setze Abstand Loch"
-         Height          =   195
-         Left            =   120
-         TabIndex        =   64
-         Top             =   4920
-         Width           =   1440
-      End
-      Begin VB.Label LbAbstRand 
-         AutoSize        =   -1  'True
-         Caption         =   "Setze Abstand Rand"
-         Height          =   195
-         Left            =   120
-         TabIndex        =   63
-         Top             =   4560
-         Width           =   1470
-      End
-      Begin VB.Label LbBRt 
-         AutoSize        =   -1  'True
-         Caption         =   "Dicke t"
-         Height          =   195
-         Left            =   1560
-         TabIndex        =   62
-         Top             =   3720
-         Width           =   510
-      End
-      Begin VB.Label LbBRh 
-         AutoSize        =   -1  'True
-         Caption         =   "Höhe h"
-         Height          =   195
-         Left            =   120
-         TabIndex        =   61
-         Top             =   3720
-         Width           =   525
-      End
-      Begin VB.Label LbBRS 
-         AutoSize        =   -1  'True
-         Caption         =   "Stahlsorte"
-         Height          =   195
-         Left            =   120
-         TabIndex        =   60
-         Top             =   4080
-         Width           =   705
-      End
-      Begin VB.Label LbNX 
-         AutoSize        =   -1  'True
-         Caption         =   "nx"
-         Height          =   195
-         Left            =   360
-         TabIndex        =   59
-         Top             =   0
-         Width           =   165
-      End
-      Begin VB.Label LbNZ 
-         AutoSize        =   -1  'True
-         Caption         =   "nz"
-         Height          =   195
-         Left            =   1800
-         TabIndex        =   58
-         Top             =   0
-         Width           =   165
-      End
-      Begin VB.Label LbRX 
-         AutoSize        =   -1  'True
-         Caption         =   "Rand-x"
-         Height          =   195
-         Left            =   1560
-         TabIndex        =   57
-         Top             =   720
-         Width           =   510
-      End
-      Begin VB.Label LbLX 
-         AutoSize        =   -1  'True
-         Caption         =   "Loch-x"
-         Height          =   195
-         Left            =   120
-         TabIndex        =   56
-         Top             =   720
-         Width           =   480
-      End
-      Begin VB.Label LbRZ 
-         AutoSize        =   -1  'True
-         Caption         =   "Rand-z"
-         Height          =   195
-         Left            =   840
-         TabIndex        =   55
-         Top             =   360
-         Width           =   510
-      End
-      Begin VB.Label LbLZ 
-         AutoSize        =   -1  'True
-         Caption         =   "Loch-z"
-         Height          =   195
-         Left            =   840
-         TabIndex        =   54
-         Top             =   1080
-         Width           =   480
-      End
-   End
-   Begin VB.CheckBox CkBBoltGroup 
-      Caption         =   "Schraubengruppe"
-      Height          =   255
-      Left            =   120
-      TabIndex        =   18
-      Top             =   3720
-      Width           =   2535
-   End
-   Begin VB.CheckBox CkBIsVert 
-      Caption         =   "Vert."
-      Height          =   255
-      Left            =   2040
-      TabIndex        =   14
-      Top             =   2640
-      Width           =   735
-   End
-   Begin VB.ComboBox CBLochart 
-      Height          =   315
-      Left            =   840
-      TabIndex        =   13
-      Top             =   2640
-      Width           =   1095
-   End
-   Begin VB.CheckBox CkDrawHole 
-      Caption         =   "Schraubenloch"
-      Height          =   255
-      Left            =   1440
-      TabIndex        =   15
-      Top             =   3000
-      Width           =   1455
-   End
-   Begin VB.CheckBox CkBPass 
-      Caption         =   "Passschr."
-      Height          =   255
-      Left            =   120
-      TabIndex        =   5
-      Top             =   1200
-      Width           =   1215
-   End
-   Begin VB.ComboBox CBGüte 
-      Height          =   315
-      Left            =   1320
-      TabIndex        =   3
-      Top             =   840
-      Width           =   735
    End
    Begin VB.CommandButton Command1 
       Caption         =   "Command1"
+      BeginProperty Font 
+         Name            =   "MS Sans Serif"
+         Size            =   8.25
+         Charset         =   0
+         Weight          =   400
+         Underline       =   0   'False
+         Italic          =   0   'False
+         Strikethrough   =   0   'False
+      EndProperty
       Height          =   375
-      Left            =   6240
-      TabIndex        =   48
-      Top             =   600
+      Left            =   14280
+      TabIndex        =   5
+      Top             =   0
       Width           =   1215
-   End
-   Begin VB.ComboBox CBDurchmesser 
-      Height          =   315
-      ItemData        =   "Form1.frx":889A
-      Left            =   2040
-      List            =   "Form1.frx":889C
-      TabIndex        =   2
-      Top             =   480
-      Width           =   735
    End
    Begin VB.PictureBox PbSchraube 
       BackColor       =   &H00FFFFFF&
+      BeginProperty Font 
+         Name            =   "MS Sans Serif"
+         Size            =   8.25
+         Charset         =   0
+         Weight          =   400
+         Underline       =   0   'False
+         Italic          =   0   'False
+         Strikethrough   =   0   'False
+      EndProperty
       Height          =   9855
-      Left            =   7560
+      Left            =   5880
       ScaleHeight     =   653
       ScaleMode       =   3  'Pixel
-      ScaleWidth      =   437
-      TabIndex        =   66
-      Top             =   480
-      Width           =   6615
-   End
-   Begin VB.Label Label6 
-      AutoSize        =   -1  'True
-      Caption         =   "Bemessungswerte:"
-      Height          =   195
-      Left            =   120
-      TabIndex        =   79
-      Top             =   9840
-      Width           =   1335
-   End
-   Begin VB.Label Label10 
-      Caption         =   "Offset x,z"
-      Height          =   255
-      Left            =   120
-      TabIndex        =   77
-      Top             =   11280
-      Width           =   735
-   End
-   Begin VB.Label Label9 
-      Caption         =   "Normalkraft [kN]"
-      Height          =   255
-      Left            =   120
-      TabIndex        =   71
-      Top             =   10920
-      Width           =   1575
-   End
-   Begin VB.Label Label8 
-      Caption         =   "Querkraft [kN]"
-      Height          =   255
-      Left            =   120
-      TabIndex        =   70
-      Top             =   10560
-      Width           =   1575
-   End
-   Begin VB.Label Label7 
-      Caption         =   "Moment [kNm]"
-      Height          =   255
-      Left            =   120
-      TabIndex        =   69
-      Top             =   10200
-      Width           =   1575
+      ScaleWidth      =   637
+      TabIndex        =   8
+      Top             =   960
+      Width           =   9615
    End
    Begin VB.Label LbZoom 
       Caption         =   "Massstab M 1:"
       Height          =   255
-      Left            =   10560
-      TabIndex        =   68
+      Left            =   11280
+      TabIndex        =   9
       Top             =   165
       Width           =   2055
-   End
-   Begin VB.Label Label5 
-      Caption         =   "Zeichne:"
-      Height          =   255
-      Left            =   120
-      TabIndex        =   67
-      Top             =   3000
-      Width           =   855
-   End
-   Begin VB.Label Label4 
-      Caption         =   "Norm"
-      Height          =   195
-      Left            =   120
-      TabIndex        =   65
-      Top             =   120
-      Width           =   975
-   End
-   Begin VB.Label Label3 
-      AutoSize        =   -1  'True
-      Caption         =   "Lochart"
-      Height          =   195
-      Left            =   120
-      TabIndex        =   52
-      Top             =   2640
-      Width           =   540
-   End
-   Begin VB.Label Label2 
-      AutoSize        =   -1  'True
-      Caption         =   "Schraubengüte"
-      Height          =   195
-      Left            =   120
-      TabIndex        =   50
-      Top             =   840
-      Width           =   1095
-   End
-   Begin VB.Label Label1 
-      AutoSize        =   -1  'True
-      Caption         =   "Schraubendurchmesser"
-      Height          =   195
-      Left            =   120
-      TabIndex        =   0
-      Top             =   480
-      Width           =   1680
    End
    Begin VB.Menu mnuFile 
       Caption         =   "&Datei"
@@ -847,22 +1002,22 @@ Private Sub Form_Initialize()
     Call UpdateView
 End Sub
 Private Sub Form_Resize()
-    Dim l, t, W, H, brdr
+    Dim L, t, W, H, brdr
     brdr = 8 * Screen.TwipsPerPixelX
-    l = TBSchraube.Left
+    L = TBSchraube.Left
     t = TBSchraube.Top
     If OpErgGra.Value Then
         W = 4695 'Me.ScaleWidth - l - brdr
         H = Me.ScaleHeight - t - brdr
-        If W > 0 And H > 0 Then TBSchraube.Move l, t, W, H
-        l = l + W
-        W = Me.ScaleWidth - l - brdr
-        If W > 0 And H > 0 Then PbSchraube.Move l, t, W, H
+        If W > 0 And H > 0 Then TBSchraube.Move L, t, W, H
+        L = L + W
+        W = Me.ScaleWidth - L - brdr
+        If W > 0 And H > 0 Then PbSchraube.Move L, t, W, H
     Else
-        W = Me.ScaleWidth - l - brdr
+        W = Me.ScaleWidth - L - brdr
         H = Me.ScaleHeight - t - brdr
-        If W > 0 And H > 0 Then TBSchraube.Move l, t, W, H
-        If W > 0 And H > 0 Then PbSchraube.Move l, t, W, H
+        If W > 0 And H > 0 Then TBSchraube.Move L, t, W, H
+        If W > 0 And H > 0 Then PbSchraube.Move L, t, W, H
     End If
     PbSchraube.Refresh
 End Sub
@@ -1131,9 +1286,9 @@ Private Sub UpdateView()
             CkVorgesp.Value = Abs(.IsVorgespannt)
             sb.AppendNL .ToStr
         End With
-        Dim l As Schraubenloch: Set l = m_SVFL.Schraubenloch
-        If Not l Is Nothing Then
-            With l
+        Dim L As Schraubenloch: Set L = m_SVFL.Schraubenloch
+        If Not L Is Nothing Then
+            With L
                 'Nur dann Vertikal einblenden wenn Langloch
                 CkBIsVert.Enabled = (.Lochart = LanglochKurz) Or (.Lochart = LanglochLang)
                 CkBIsVert.Value = Abs(.IsVertikal)
@@ -1162,10 +1317,10 @@ Private Sub UpdateView()
                 CmBAbstRand.ListIndex = .EAbstRand ' 0
                 TxNX.text = .Schraubenliste.N1
                 TxNZ.text = .Schraubenliste.N2
-                TxRX.text = .AbstandSel.Rand.x
-                TxRZ.text = .AbstandSel.Rand.z
-                TxLX.text = .AbstandSel.Loch.x
-                TxLZ.text = .AbstandSel.Loch.z
+                TxRX.text = .AbstandSel.Rand.X
+                TxRZ.text = .AbstandSel.Rand.Z
+                TxLX.text = .AbstandSel.Loch.X
+                TxLZ.text = .AbstandSel.Loch.Z
                 sb.AppendNL .ToStr '.ToListBox LBSchraube
                 TxLX.Enabled = Not (.Schraubenliste.N1 = 1#)
                 TxLZ.Enabled = Not (.Schraubenliste.N2 = 1#)
@@ -1693,14 +1848,14 @@ Private Sub TxLZ_LostFocus()
     UpdateDataNumeric TxLZ, vbKeyTab, m_SVFL.Schraubengruppe.AbstandSel.Loch, "Z"
 End Sub
 
-Private Sub UpdateDataNumeric(tb As TextBox, KeyCode As Integer, Obj As Object, Prop As String, Optional ByVal isInt As Boolean = False)
+Private Sub UpdateDataNumeric(tb As TextBox, KeyCode As Integer, obj As Object, Prop As String, Optional ByVal isInt As Boolean = False)
     If Not ((KeyCode = vbKeyReturn) Or (KeyCode = vbKeyTab)) Then Exit Sub
     Dim s As String: s = tb.text
-    If Obj Is Nothing Or Not IsNumeric(s) Or isUpdating Then Exit Sub
+    If obj Is Nothing Or Not IsNumeric(s) Or isUpdating Then Exit Sub
     Dim d As Double
     If Double_TryParse(tb, d) Then
         If isInt Then d = MMath.RRound(d)
-        CallByName Obj, Prop, VbLet, d
+        CallByName obj, Prop, VbLet, d
     End If
     UpdateView
 End Sub
